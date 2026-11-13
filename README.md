@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/megalodonte-logo.png" width="180" alt="Megalodonte logo">
+</p>
+
 # Megalodonte Reactivity Portable
 
 This Java library packages the platform-neutral state utilities from `megalodonte-reactivity`: `ComputedState`, `ListenerManager`, `ForEachState` and `v2.ListState`. It supports derived values, observable lists and list-to-component reconciliation without the desktop rendering code. Gradle copies the four source files at build time; this repository does not maintain a second implementation.
