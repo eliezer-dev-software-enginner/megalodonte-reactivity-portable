@@ -3,7 +3,7 @@ group = "megalodonte"
 version = "1.0.0-beta"
 repositories { mavenLocal(); mavenCentral() }
 java {
-    toolchain { languageVersion.set(JavaLanguageVersion.of(25)) }
+    toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
     withSourcesJar()
 }
 tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
@@ -33,7 +33,12 @@ tasks.register<JavaExec>("portableTest") {
 }
 tasks.test {
     dependsOn("portableTest")
-    failOnNoDiscoveredTests = false
+    javaClass.methods.firstOrNull {
+        it.name == "getFailOnNoDiscoveredTests" && it.parameterCount == 0
+    }?.invoke(this)?.let { property ->
+        @Suppress("UNCHECKED_CAST")
+        (property as org.gradle.api.provider.Property<Boolean>).set(false)
+    }
 }
 tasks.check { dependsOn("portableTest") }
 publishing { publications { create<MavenPublication>("mavenJava") { from(components["java"]) } } }
