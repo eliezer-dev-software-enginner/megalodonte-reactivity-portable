@@ -3,11 +3,11 @@ group = "megalodonte"
 version = "1.0.0-beta"
 repositories { mavenLocal(); mavenCentral() }
 java {
-    toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
+    toolchain { languageVersion.set(JavaLanguageVersion.of(25)) }
     withSourcesJar()
 }
 tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
-val sourceRoot = file("../megalodonte-reactivity/src/main/java")
+val sourceRoot = file("../megalodonte-reactivity-desktop/src/main/java")
 val portablePaths = listOf(
     "megalodonte/ComputedState.java", "megalodonte/ListenerManager.java",
     "megalodonte/ForEachState.java", "megalodonte/v2/ListState.java"
@@ -19,7 +19,7 @@ val portableSources = tasks.register<Sync>("preparePortableSources") {
             throw GradleException("Missing portable reactivity sources in $sourceRoot: ${missing.joinToString()}")
         }
     }
-    from("../megalodonte-reactivity/src/main/java") {
+    from("../megalodonte-reactivity-desktop/src/main/java") {
         include(portablePaths)
     }
     into(layout.buildDirectory.dir("generated/sources/portable"))

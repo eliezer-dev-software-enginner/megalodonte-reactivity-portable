@@ -4,13 +4,13 @@
 
 # Megalodonte Reactivity Portable
 
-This Java library packages the platform-neutral state utilities from `megalodonte-reactivity`: `ComputedState`, `ListenerManager`, `ForEachState` and `v2.ListState`. It supports derived values, observable lists and list-to-component reconciliation without the desktop rendering code. Gradle copies the four source files at build time; this repository does not maintain a second implementation.
+This Java library packages the platform-neutral state utilities from `megalodonte-reactivity-desktop`: `ComputedState`, `ListenerManager`, `ForEachState` and `v2.ListState`. It supports derived values, observable lists and list-to-component reconciliation without the desktop rendering code. Gradle copies the four source files at build time; this repository does not maintain a second implementation.
 
 It depends only on `megalodonte-core` and emits Java 17 bytecode. It excludes the JavaFX `Show` component, examples and the desktop module descriptor. Android supplies its own conditional rendering component.
 
 ## Build prerequisites
 
-The included Gradle wrapper uses Gradle 9.2.0. The build requires a JDK 25 toolchain and produces Java 17 bytecode. Check out `megalodonte-reactivity` beside this repository: the `preparePortableSources` task reads its Java files from `../megalodonte-reactivity/src/main/java`. A standalone checkout without those files cannot build the intended artifact.
+The included Gradle wrapper uses Gradle 9.2.0. The build requires a JDK 25 toolchain and produces Java 17 bytecode. Check out `megalodonte-reactivity-desktop` beside this repository: the `preparePortableSources` task reads its Java files from `../megalodonte-reactivity-desktop/src/main/java`. A standalone checkout without those files cannot build the intended artifact.
 
 The build resolves `megalodonte:megalodonte-core:1.0.0-beta` from Maven Local or Maven Central. If it is unavailable in your configured repositories, check out `megalodonte-core` and publish it to Maven Local first:
 
@@ -44,7 +44,7 @@ System.out.println(length.get()); // 5
 length.close();
 ```
 
-Do not combine this artifact with desktop `megalodonte-reactivity` on one classpath: both contain classes with the same names. Close `ComputedState` and `ForEachState` when their owning view is disposed so dependency observations are released.
+Do not combine this artifact with desktop `megalodonte-reactivity-desktop` on one classpath: both contain classes with the same names. Close `ComputedState` and `ForEachState` when their owning view is disposed so dependency observations are released.
 
 ## License
 
