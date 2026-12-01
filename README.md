@@ -48,4 +48,4 @@ Do not combine this artifact with desktop `megalodonte-reactivity-desktop` on on
 
 ## License
 
-No license file is present in this repository. Licensing terms require confirmation from the project maintainer.
+This project is licensed under the [MIT License](LICENSE).
