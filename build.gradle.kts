@@ -1,7 +1,12 @@
 plugins { `java-library`; `maven-publish` }
-group = "megalodonte"
-version = "1.0.0-beta"
-repositories { mavenLocal(); mavenCentral() }
+val jitpackBuild = System.getenv("JITPACK") == "true"
+group = if (jitpackBuild) System.getenv("GROUP") else "megalodonte"
+version = if (jitpackBuild) System.getenv("VERSION") else "1.0.0-beta"
+repositories {
+    mavenLocal()
+    mavenCentral()
+    if (jitpackBuild) maven { url = uri("https://jitpack.io") }
+}
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(25)) }
     withSourcesJar()
@@ -25,7 +30,10 @@ val portableSources = tasks.register<Sync>("preparePortableSources") {
     into(layout.buildDirectory.dir("generated/sources/portable"))
 }
 sourceSets.main { java.srcDir(portableSources) }
-dependencies { api("megalodonte:megalodonte-core:1.0.0-beta") }
+dependencies {
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-core:0.0.0"
+        else "megalodonte:megalodonte-core:1.0.0-beta")
+}
 tasks.register<JavaExec>("portableTest") {
     dependsOn(tasks.testClasses)
     classpath = sourceSets.test.get().runtimeClasspath
